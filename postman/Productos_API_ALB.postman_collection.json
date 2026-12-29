@@ -1,0 +1,112 @@
+{
+  "info": {
+    "name": "API RESTful Productos - AWS ALB + Quarkus + RDS",
+    "_postman_id": "a9c18b42-6f10-4e38-9a77-112233445566",
+    "description": "Colección de pruebas funcionales CRUD, balanceo de carga y persistencia consumiendo exclusivamente el endpoint del Application Load Balancer (ALB).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "alb_url",
+      "value": "http://PENDIENTE-ALB-DNS",
+      "type": "string"
+    },
+    {
+      "key": "producto_id",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Health Check (ALB -> EC2 -> RDS)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{alb_url}}/health",
+          "host": ["{{alb_url}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "1. Crear Producto (POST /productos)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Monitor Dell UltraSharp 27 4K\",\n  \"categoria\": \"Monitores\",\n  \"precio\": 549.99,\n  \"stock\": 25,\n  \"descripcion\": \"Monitor IPS 4K USB-C Hub para desarrollo\"\n}"
+        },
+        "url": {
+          "raw": "{{alb_url}}/productos",
+          "host": ["{{alb_url}}"],
+          "path": ["productos"]
+        }
+      }
+    },
+    {
+      "name": "2. Consultar Todos los Productos (GET /productos)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{alb_url}}/productos",
+          "host": ["{{alb_url}}"],
+          "path": ["productos"]
+        }
+      }
+    },
+    {
+      "name": "3. Consultar Producto por ID (GET /productos/{id})",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{alb_url}}/productos/{{producto_id}}",
+          "host": ["{{alb_url}}"],
+          "path": ["productos", "{{producto_id}}"]
+        }
+      }
+    },
+    {
+      "name": "4. Actualizar Producto (PUT /productos/{id})",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Monitor Dell UltraSharp 27 4K U2723QE\",\n  \"categoria\": \"Monitores\",\n  \"precio\": 519.99,\n  \"stock\": 20,\n  \"descripcion\": \"Monitor IPS Black 4K USB-C 90W - Precio actualizado\"\n}"
+        },
+        "url": {
+          "raw": "{{alb_url}}/productos/{{producto_id}}",
+          "host": ["{{alb_url}}"],
+          "path": ["productos", "{{producto_id}}"]
+        }
+      }
+    },
+    {
+      "name": "5. Eliminar Producto (DELETE /productos/{id})",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{alb_url}}/productos/{{producto_id}}",
+          "host": ["{{alb_url}}"],
+          "path": ["productos", "{{producto_id}}"]
+        }
+      }
+    }
+  ]
+}
