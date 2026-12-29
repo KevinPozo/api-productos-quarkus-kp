@@ -8,7 +8,7 @@
   "variable": [
     {
       "key": "alb_url",
-      "value": "http://PENDIENTE-ALB-DNS",
+      "value": "http://mi-alb-terraform-kp-1982526328.us-east-1.elb.amazonaws.com",
       "type": "string"
     },
     {
