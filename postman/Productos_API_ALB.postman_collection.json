@@ -1,22 +1,10 @@
 {
   "info": {
-    "name": "API RESTful Productos - AWS ALB + Quarkus + RDS",
-    "_postman_id": "a9c18b42-6f10-4e38-9a77-112233445566",
-    "description": "Colección de pruebas funcionales CRUD, balanceo de carga y persistencia consumiendo exclusivamente el endpoint del Application Load Balancer (ALB).",
+    "name": "API RESTful Productos - AWS ALB + Quarkus + RDS (URL Explicita)",
+    "_postman_id": "a9c18b42-6f10-4e38-9a77-112233445577",
+    "description": "Colección de pruebas funcionales CRUD, balanceo de carga y persistencia mostrando explícitamente el DNS del Application Load Balancer (ALB) en la barra de URL.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
-  "variable": [
-    {
-      "key": "alb_url",
-      "value": "http://mi-alb-terraform-kp-1982526328.us-east-1.elb.amazonaws.com",
-      "type": "string"
-    },
-    {
-      "key": "producto_id",
-      "value": "1",
-      "type": "string"
-    }
-  ],
   "item": [
     {
       "name": "0. Health Check (ALB -> EC2 -> RDS)",
@@ -24,8 +12,9 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{alb_url}}/health",
-          "host": ["{{alb_url}}"],
+          "raw": "http://mi-alb-terraform-kp-1982526328.us-east-1.elb.amazonaws.com/health",
+          "protocol": "http",
+          "host": ["mi-alb-terraform-kp-1982526328", "us-east-1", "elb", "amazonaws", "com"],
           "path": ["health"]
         }
       }
@@ -42,11 +31,12 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"nombre\": \"Monitor Dell UltraSharp 27 4K\",\n  \"categoria\": \"Monitores\",\n  \"precio\": 549.99,\n  \"stock\": 25,\n  \"descripcion\": \"Monitor IPS 4K USB-C Hub para desarrollo\"\n}"
+          "raw": "{\n  \"nombre\": \"Teclado Mecanico Keychron K8 Pro\",\n  \"categoria\": \"Perifericos\",\n  \"precio\": 109.99,\n  \"stock\": 30,\n  \"descripcion\": \"Teclado mecanico inalambrico QMK/VIA\"\n}"
         },
         "url": {
-          "raw": "{{alb_url}}/productos",
-          "host": ["{{alb_url}}"],
+          "raw": "http://mi-alb-terraform-kp-1982526328.us-east-1.elb.amazonaws.com/productos",
+          "protocol": "http",
+          "host": ["mi-alb-terraform-kp-1982526328", "us-east-1", "elb", "amazonaws", "com"],
           "path": ["productos"]
         }
       }
@@ -57,26 +47,28 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{alb_url}}/productos",
-          "host": ["{{alb_url}}"],
+          "raw": "http://mi-alb-terraform-kp-1982526328.us-east-1.elb.amazonaws.com/productos",
+          "protocol": "http",
+          "host": ["mi-alb-terraform-kp-1982526328", "us-east-1", "elb", "amazonaws", "com"],
           "path": ["productos"]
         }
       }
     },
     {
-      "name": "3. Consultar Producto por ID (GET /productos/{id})",
+      "name": "3. Consultar Producto por ID (GET /productos/4)",
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{alb_url}}/productos/{{producto_id}}",
-          "host": ["{{alb_url}}"],
-          "path": ["productos", "{{producto_id}}"]
+          "raw": "http://mi-alb-terraform-kp-1982526328.us-east-1.elb.amazonaws.com/productos/4",
+          "protocol": "http",
+          "host": ["mi-alb-terraform-kp-1982526328", "us-east-1", "elb", "amazonaws", "com"],
+          "path": ["productos", "4"]
         }
       }
     },
     {
-      "name": "4. Actualizar Producto (PUT /productos/{id})",
+      "name": "4. Actualizar Producto (PUT /productos/4)",
       "request": {
         "method": "PUT",
         "header": [
@@ -87,24 +79,26 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"nombre\": \"Monitor Dell UltraSharp 27 4K U2723QE\",\n  \"categoria\": \"Monitores\",\n  \"precio\": 519.99,\n  \"stock\": 20,\n  \"descripcion\": \"Monitor IPS Black 4K USB-C 90W - Precio actualizado\"\n}"
+          "raw": "{\n  \"nombre\": \"Teclado Mecanico Keychron K8 Pro RGB\",\n  \"categoria\": \"Perifericos\",\n  \"precio\": 119.99,\n  \"stock\": 25,\n  \"descripcion\": \"Version RGB Switches Brown actualizada\"\n}"
         },
         "url": {
-          "raw": "{{alb_url}}/productos/{{producto_id}}",
-          "host": ["{{alb_url}}"],
-          "path": ["productos", "{{producto_id}}"]
+          "raw": "http://mi-alb-terraform-kp-1982526328.us-east-1.elb.amazonaws.com/productos/4",
+          "protocol": "http",
+          "host": ["mi-alb-terraform-kp-1982526328", "us-east-1", "elb", "amazonaws", "com"],
+          "path": ["productos", "4"]
         }
       }
     },
     {
-      "name": "5. Eliminar Producto (DELETE /productos/{id})",
+      "name": "5. Eliminar Producto (DELETE /productos/4)",
       "request": {
         "method": "DELETE",
         "header": [],
         "url": {
-          "raw": "{{alb_url}}/productos/{{producto_id}}",
-          "host": ["{{alb_url}}"],
-          "path": ["productos", "{{producto_id}}"]
+          "raw": "http://mi-alb-terraform-kp-1982526328.us-east-1.elb.amazonaws.com/productos/4",
+          "protocol": "http",
+          "host": ["mi-alb-terraform-kp-1982526328", "us-east-1", "elb", "amazonaws", "com"],
+          "path": ["productos", "4"]
         }
       }
     }

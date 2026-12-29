@@ -1,4 +1,3 @@
--- Esquema inicial automatizado para PostgreSQL en Amazon RDS
 CREATE TABLE IF NOT EXISTS productos (
     id BIGSERIAL PRIMARY KEY,
     nombre VARCHAR(120) NOT NULL,

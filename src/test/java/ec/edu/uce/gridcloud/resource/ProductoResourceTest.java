@@ -33,7 +33,6 @@ class ProductoResourceTest {
     @Test
     @Order(2)
     void testCicloCompletoCrud() {
-        // 1. POST /productos
         Integer idCreado = given()
             .contentType(ContentType.JSON)
             .body("""
@@ -54,7 +53,6 @@ class ProductoResourceTest {
             .body("datos.nombre", equalTo("Laptop ThinkPad T14"))
             .extract().path("datos.id");
 
-        // 2. GET /productos
         given()
             .when().get("/productos")
             .then()
@@ -62,7 +60,6 @@ class ProductoResourceTest {
             .body("instancia.hostname", notNullValue())
             .body("datos.size()", greaterThanOrEqualTo(1));
 
-        // 3. GET /productos/{id}
         given()
             .when().get("/productos/" + idCreado)
             .then()
@@ -70,7 +67,6 @@ class ProductoResourceTest {
             .body("instancia.ipPrivada", notNullValue())
             .body("datos.categoria", equalTo("Computación"));
 
-        // 4. PUT /productos/{id}
         given()
             .contentType(ContentType.JSON)
             .body("""
@@ -89,7 +85,6 @@ class ProductoResourceTest {
             .body("datos.nombre", equalTo("Laptop ThinkPad T14 Gen 5"))
             .body("datos.stock", equalTo(12));
 
-        // 5. DELETE /productos/{id}
         given()
             .when().delete("/productos/" + idCreado)
             .then()
@@ -97,7 +92,6 @@ class ProductoResourceTest {
             .body("instancia.hostname", notNullValue())
             .body("datos.idEliminado", equalTo(idCreado));
 
-        // 6. GET /productos/{id} tras eliminar -> 404 con identificación de instancia
         given()
             .when().get("/productos/" + idCreado)
             .then()
